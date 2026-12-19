@@ -37,7 +37,7 @@ data "aws_partition" "current" {}
 
 module "proxy" {
   source  = "cloudposse/ec2-autoscale-group/aws"
-  version = "0.41.1"
+  version = "0.43.1"
 
   image_id                = local.image_id
   instance_type           = "t3.nano"
@@ -158,7 +158,7 @@ module "nlb_label" {
 module "nlb" {
   count   = module.this.enabled ? 1 : 0
   source  = "cloudposse/nlb/aws"
-  version = "0.18.0"
+  version = "0.18.3"
 
   vpc_id                            = var.vpc_id
   subnet_ids                        = local.nlb_vpc_subnet_ids
