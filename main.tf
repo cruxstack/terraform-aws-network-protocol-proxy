@@ -23,11 +23,6 @@ locals {
     }
   ]
 
-  ssm_sessions = {
-    enabled          = var.ssm_sessions.enabled
-    logs_bucket_name = try(coalesce(var.ssm_sessions.logs_bucket_name, var.logs_bucket_name), "")
-  }
-
   image_id = var.ami != "" ? var.ami : data.aws_ssm_parameter.linux_ami.value
 }
 
