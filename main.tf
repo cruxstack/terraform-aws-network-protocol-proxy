@@ -171,8 +171,7 @@ module "nlb" {
   target_group_port        = local.proxies_port_range[0]
   target_group_target_type = "instance"
 
-  access_logs_enabled      = false # todo tobool(var.logs_bucket_name != "")
-  access_logs_s3_bucket_id = var.logs_bucket_name
+  access_logs_enabled = false
 
   deletion_protection_enabled = var.experimental_mode ? false : true
 
@@ -182,7 +181,7 @@ module "nlb" {
 resource "aws_vpc_endpoint_service" "this" {
   count = var.vpc_endpoint_service.enabled ? 1 : 0
 
-  acceptance_required        = var.vpc_endpoint_service.auto_accept_enabled
+  acceptance_required        = !var.vpc_endpoint_service.auto_accept_enabled
   allowed_principals         = var.vpc_endpoint_service.allowed_principals
   network_load_balancer_arns = module.this.enabled ? [module.nlb[0].nlb_arn] : []
 
