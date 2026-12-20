@@ -52,7 +52,7 @@ variable "spot" {
     enabled             = optional(bool, true)
     allocation_strategy = optional(string, "capacity-optimized")
   })
-  description = "Configuration of spot instances"
+  description = "Configuration of spot instances."
   default     = {}
 }
 
@@ -93,7 +93,7 @@ variable "eip_allocation_ids" {
 
 variable "vpc_id" {
   type        = string
-  description = "ID of the VPC"
+  description = "ID of the VPC."
 }
 
 variable "vpc_private_subnet_ids" {
@@ -104,7 +104,7 @@ variable "vpc_private_subnet_ids" {
 
 variable "vpc_public_subnet_ids" {
   type        = list(string)
-  description = "ID of the public subnets. Only used if publicly accessible."
+  description = "IDs of the public subnets. Only used if publicly accessible."
   default     = []
 }
 
@@ -120,7 +120,7 @@ variable "vpc_endpoint_service" {
     auto_accept_enabled = optional(bool, false)
     allowed_principals  = optional(list(string), [])
   })
-  description = "Configuration for AWS VPC endpoint service. "
+  description = "Configuration for AWS VPC endpoint service."
   default     = {}
 }
 
