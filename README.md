@@ -17,7 +17,7 @@ choose.
 
 ```hcl
 module "network_protocol_proxy" {
-  source = "github.com/cruxstack/terraform-aws-network-protocol-proxy?ref=v0.x.x"
+  source = "github.com/cruxstack/terraform-aws-network-protocol-proxy?ref=v1.x.x"
 
   vpc_id                 = "vpc-0123456789abcdef0"
   vpc_private_subnet_ids = ["subnet-0123456789abcdef0", "subnet-0fedcba9876543210"]
@@ -31,17 +31,11 @@ module "network_protocol_proxy" {
       ]
     }
   }
-
-  aws_account_id    = "123456789012"
-  aws_kv_namespace  = "example"
-  aws_region_name   = "us-east-1"
-  experimental_mode = false
 }
 ```
 
-`aws_account_id`, `aws_kv_namespace` and `aws_region_name` are required but
-not used. The instances run in `vpc_private_subnet_ids` without public IPs and
-need outbound access to install HAProxy.
+The instances run in `vpc_private_subnet_ids` without public IPs and need
+outbound access to install HAProxy.
 
 ## Inputs
 
@@ -52,10 +46,7 @@ This module also accepts the [`cloudposse/label/null`](https://registry.terrafor
 | `proxies` | Configuration of the proxy. | `object` | n/a | yes |
 | `vpc_id` | ID of the VPC. | `string` | n/a | yes |
 | `vpc_private_subnet_ids` | IDs of private subnets. | `list(string)` | `[]` | no |
-| `aws_account_id` | AWS account ID. | `string` | n/a | yes |
-| `aws_kv_namespace` | AWS key-value namespace. | `string` | n/a | yes |
-| `aws_region_name` | AWS region name. | `string` | n/a | yes |
-| `experimental_mode` | Toggle for experimental mode. | `bool` | n/a | yes |
+| `experimental_mode` | Toggle for experimental mode. | `bool` | `false` | no |
 | `public_accessible` | Toggle whether the NLB is publicly accessible. | `bool` | `false` | no |
 | `vpc_public_subnet_ids` | IDs of the public subnets. Only used if publicly accessible. | `list(string)` | `[]` | no |
 | `eip_allocation_ids` | Optional list of EIPs for NLB if it is publicly accessible. | `list(string)` | `[]` | no |
@@ -102,9 +93,20 @@ instance at once, and keeps logs for 90 days.
 
 Set `vpc_endpoint_service.enabled` to put the load balancer behind a VPC
 endpoint service, and list the principals that may connect in
-`allowed_principals`. `auto_accept_enabled` is passed to the service's
-`acceptance_required`, so `true` means each connection must be accepted by
-hand.
+`allowed_principals`. Each connection must be accepted by hand unless
+`auto_accept_enabled` is `true`.
+
+## Upgrading
+
+### From v0 to v1
+
+- Remove `aws_account_id`, `aws_kv_namespace`, `aws_region_name` and
+  `logs_bucket_name`. They had no effect.
+- `experimental_mode` is now optional and defaults to `false`.
+- `vpc_endpoint_service.auto_accept_enabled` now means what it says, and
+  connections need acceptance by default. To keep accepting them
+  automatically, set it to `true`; if you set it to `true` to require
+  acceptance, remove it.
 
 ## License
 
